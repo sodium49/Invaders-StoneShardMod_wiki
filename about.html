@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이계의 침략자 - 스톤샤드 모드 소개</title>
+<meta name="description" content="스톤샤드에 두 이계의 군세와 마을, 새 주인공 둘과 신앙을 더하는 모드.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이계의 침략자 - 스톤샤드 모드">
+<meta property="og:description" content="두 이계의 군세와 마을, 새 주인공 둘과 신앙을 더하는 모드.">
+<meta property="og:url" content="https://sodium49.github.io/Invaders-StoneShardMod_wiki/about.html">
+<meta property="og:image" content="https://sodium49.github.io/Invaders-StoneShardMod_wiki/intro/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="intro/idol_chaos.png">
+<style>
+:root{--bg:#111016;--ink:#dcd6ca;--dim:#9a938b;--line:#383443;--gold:#d9b265;--ice:#8fb4e6;--teal:#5fcac1;--pur:#b08ae6;--paper:#efe7d5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+img{image-rendering:pixelated;display:block}
+h1,h2,h3{font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif;color:var(--paper);line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--gold);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* 첫 화면: 두 세계의 마을이 가운데서 갈라진다 */
+.hero{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(62vh,520px);min-height:360px;overflow:hidden;background:#0c0b11}
+.hero div{overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero div:first-child{margin-right:-7%;clip-path:polygon(0 0,100% 0,calc(100% - 13%) 100%,0 100%);z-index:1}
+.hero div:nth-child(2){margin-left:-7%}
+.title{padding-top:34px}
+.title h1{font-size:clamp(38px,6.2vw,68px)}
+.title p{max-width:40em;margin-top:14px;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:18px 0 0;padding:0;list-style:none;color:var(--dim)}
+.facts b{color:var(--paper);font-variant-numeric:tabular-nums;font-weight:600}
+
+section{padding:64px 0 0}
+section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lead{color:var(--dim);margin:12px 0 0;max-width:46em}
+
+/* 주인공 */
+.who{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:center;padding:36px 0}
+.who+.who{border-top:1px solid var(--line)}
+.who .face{width:300px;height:343px;object-fit:cover;image-rendering:auto;border:1px solid var(--c);box-shadow:0 0 0 4px #0c0b11,0 0 0 5px var(--line)}
+.who h3{font-size:30px}
+.who .job{color:var(--c);margin:2px 0 12px}
+.who ul{margin:0;padding:0;list-style:none}
+.who li{padding:5px 0 5px 16px;border-left:2px solid var(--line)}
+.who li b{color:var(--c);font-weight:600;margin-right:4px}
+.dolls{display:grid;grid-template-columns:repeat(3,minmax(0,156px));gap:10px;margin-top:22px}
+.dolls figure{margin:0;text-align:center}
+.dolls img{width:100%;height:auto}
+.dolls figcaption{font-size:15px;color:var(--dim);margin-top:4px}
+
+/* 신앙 */
+.gods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+.god{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;padding:4px 24px}
+.god+.god{border-left:1px solid var(--line)}
+.god:first-child{padding-left:0}.god:last-child{padding-right:0}
+.god img{width:78px;height:162px;object-fit:contain}
+.god h3{font-size:22px}
+.god span{color:var(--c)}
+.god ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.god li{padding:2px 0}
+
+/* 군세 */
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.hosts figure{margin:0}
+.hosts img{width:100%;height:auto;border:1px solid var(--c)}
+.hosts h3{font-size:22px;margin:16px 0 4px;color:var(--c)}
+.hosts ul{margin:6px 0 0;padding:0;list-style:none}
+.hosts li{padding:2px 0}
+
+/* 갈래 */
+.trees{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:22px}
+.trees h3{font-size:17px;color:var(--c);padding:10px 0;font-family:inherit;font-weight:600}
+.tree{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.tree strong{font:700 21px/1.4 "Nanum Myeongjo","Noto Serif KR","Batang",serif;color:var(--paper)}
+.tree p{align-self:center}
+.tree div{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tree img{width:36px;height:36px}
+
+.end{margin:72px 0 0;padding:26px 0 46px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.end p+p{margin-top:6px}
+.end h2{font-size:18px;margin:26px 0 10px}
+.music{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 22px;margin:0 0 16px}
+.music dt{color:var(--ink)}
+.music dd{margin:0}
+.music b{color:var(--paper);font-weight:600}
+.go{display:inline-block;margin-bottom:16px;padding:11px 22px;border:1px solid var(--gold);color:var(--paper);font-size:16px;text-decoration:none}
+.go:hover{background:#2c2620}
+
+@media(max-width:900px){
+ .who{grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+ .who .face{width:220px;height:251px}
+ .gods{grid-template-columns:1fr}.god{padding:18px 0}.god+.god{border-left:0;border-top:1px solid var(--line)}
+ .trees{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:640px){
+ .hero{height:300px;min-height:0}
+ .title p{font-size:16px}
+ .hosts{grid-template-columns:1fr}
+ .music{grid-template-columns:1fr;gap:2px}.music dd{margin-bottom:12px}
+ .who{grid-template-columns:1fr}.who .face{width:100%;height:auto;max-width:320px;margin:0 auto}
+ section{padding-top:48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div><img src="intro/town_h.png" alt="천상 마을의 분수 앞에 선 엘로이즈"></div>
+    <div><img src="intro/town_a.png" alt="심연 마을 광장의 불 피운 드럼통 앞에 선 이리스"></div>
+  </div>
+  <div class="in title">
+    <h1>이계의 침략자</h1>
+    <p>스톤샤드의 들판에 다른 세계로 통하는 게이트가 열립니다. 한쪽에서는 신들의 군세가, 다른 쪽에서는 별 너머의 심연이 넘어옵니다. 내버려 두면 땅이 저쪽 세계로 변합니다.</p>
+    <ul class="facts"><li>새 주인공 <b>2</b>명</li><li>기술 갈래 <b>6</b>개</li><li>적 <b>58</b>종</li><li>장비 <b>257</b>점</li><li>이계 마을 <b>2</b>곳</li></ul>
+  </div>
+</header>
+
+<main class="in">
+<section>
+  <h2>주인공</h2>
+  <article class="who" style="--c:var(--gold)">
+    <img class="face" src="intro/eloise.jpg" alt="엘로이즈의 초상화">
+    <div>
+      <h3>엘로이즈</h3>
+      <p class="job">파문당한 성기사</p>
+      <ul>
+        <li><b>광휘</b> 적을 쓰러뜨리면 쌓입니다. 모아 두면 강해지고, 태우면 크게 내려칩니다</li>
+        <li><b>맹세</b> 신 하나에게 맹세하면 그 신의 갈래가 강해집니다. 되돌릴 수 없습니다</li>
+        <li><b>우상 파괴</b> 맹세하는 대신 우상을 부수면 속성 점수(SP)를 얻습니다. 세 번까지</li>
+      </ul>
+      <div class="dolls">
+        <figure><img src="intro/w_two.png" alt="양손검을 든 엘로이즈"><figcaption>양손검</figcaption></figure>
+        <figure><img src="intro/w_staff.png" alt="지팡이를 든 엘로이즈"><figcaption>지팡이</figcaption></figure>
+        <figure><img src="intro/w_shield.png" alt="검과 방패를 든 엘로이즈"><figcaption>검과 방패</figcaption></figure>
+      </div>
+    </div>
+  </article>
+  <article class="who" style="--c:var(--teal)">
+    <img class="face" src="intro/iris.jpg" alt="이리스의 초상화">
+    <div>
+      <h3>이리스</h3>
+      <p class="job">심층 회수원</p>
+      <ul>
+        <li><b>열</b> 장전 없이 쏘지만, 과열되면 식을 때까지 쏠 수 없습니다</li>
+        <li><b>소음</b> 총소리는 멀리까지 들립니다. 소음기로 줄입니다</li>
+        <li><b>잠식</b> 높아질수록 강해지고, 끝까지 차면 대가를 치릅니다</li>
+      </ul>
+      <div class="dolls">
+        <figure><img src="intro/w_rail.png" alt="레일건을 든 이리스"><figcaption>레일건</figcaption></figure>
+        <figure><img src="intro/w_book.png" alt="금서를 든 이리스"><figcaption>금서</figcaption></figure>
+        <figure><img src="intro/w_mace.png" alt="둔기와 방패를 든 이리스"><figcaption>둔기와 방패</figcaption></figure>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section>
+  <h2>신앙</h2>
+  <p class="lead">게이트의 주인을 쓰러뜨리면 우상을 얻습니다. 섬길 신을 고르고 기도하면 신마다 다른 축복이 내립니다. 기존 캐릭터도 섬길 수 있습니다.</p>
+  <div class="gods">
+    <div class="god" style="--c:var(--gold)"><img src="intro/idol_law.png" alt="에이라드의 금빛 우상"><div><h3>에이라드</h3><span>질서</span><ul><li>받는 피해 감소, 인내력 증가</li><li>치명타 회피, 기절과 밀려남 저항</li><li>따로 조건 없이 항상 적용</li></ul></div></div>
+    <div class="god" style="--c:#cfd6e2"><img src="intro/idol_good.png" alt="루미에의 흰 우상"><div><h3>루미에</h3><span>자비</span><ul><li>치료 효율, 체력 회복률 증가</li><li>다치지 않으면 힘이 쌓임</li><li>체력 30% 아래에서 모두 써서 회복</li></ul></div></div>
+    <div class="god" style="--c:var(--pur)"><img src="intro/idol_chaos.png" alt="느글라트의 보랏빛 우상"><div><h3>느글라트</h3><span>심연</span><ul><li>무기 피해, 마법력, 치명타 증가</li><li>인내력 감소</li><li>온전한 정신이 낮을수록 강해짐</li></ul></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>적대 세력</h2>
+  <div class="hosts">
+    <figure style="--c:var(--ice)"><img src="intro/army_h.png" alt="던전의 제단 앞에 선 발키리와 천사, 기사, 사제, 성수">
+      <h3>천상의 군세</h3><ul><li>신성 마법</li><li>서로 치유하고 강화하는 방패 대열</li></ul></figure>
+    <figure style="--c:var(--pur)"><img src="intro/army_a.png" alt="던전의 배양관과 촉수 앞에 선 사도와 병사, 연구원, 심연견">
+      <h3>심연의 군세</h3><ul><li>혼란을 일으키는 심연 마법</li><li>저격, 전격, 촉수 포박</li></ul></figure>
+  </div>
+</section>
+
+<section>
+  <h2>기술 갈래</h2>
+  <div class="trees">
+    <div style="--c:var(--gold)"><h3>엘로이즈</h3>
+      <div class="tree"><strong>심판</strong><p>근접 특화</p><div><img src="img/s_smite.png" alt="신성 강타" title="신성 강타"><img src="img/s_charge.png" alt="빛의 돌진" title="빛의 돌진"><img src="img/s_dawn.png" alt="여명 가르기" title="여명 가르기"><img src="img/s_execute.png" alt="집행자" title="집행자"><img src="img/s_day.png" alt="심판의 날" title="심판의 날"></div></div>
+      <div class="tree"><strong>은총</strong><p>신성 마법 특화</p><div><img src="img/s_heal.png" alt="치유의 기도" title="치유의 기도"><img src="img/s_light.png" alt="심판의 빛" title="심판의 빛"><img src="img/s_burst.png" alt="성광 폭발" title="성광 폭발"><img src="img/s_chain.png" alt="빛의 사슬" title="빛의 사슬"><img src="img/s_daybreak.png" alt="여명" title="여명"></div></div>
+      <div class="tree"><strong>배교</strong><p>주사위 도박</p><div><img src="img/s_rend.png" alt="갈라진 강타" title="갈라진 강타"><img src="img/s_boil.png" alt="들끓는 피" title="들끓는 피"><img src="img/s_ripple.png" alt="혼돈의 파문" title="혼돈의 파문"><img src="img/s_twist.png" alt="운명 비틀기" title="운명 비틀기"><img src="img/s_absent.png" alt="신의 부재" title="신의 부재"></div></div>
+    </div>
+    <div style="--c:var(--teal)"><h3>이리스</h3>
+      <div class="tree"><strong>현장</strong><p>사격과 은신 특화</p><div><img src="img/s_lock.png" alt="표적 고정" title="표적 고정"><img src="img/s_roll.png" alt="전술 구르기" title="전술 구르기"><img src="img/s_cut.png" alt="급소 절개" title="급소 절개"><img src="img/s_pierce.png" alt="관통탄" title="관통탄"><img src="img/s_ghost.png" alt="유령 규약" title="유령 규약"></div></div>
+      <div class="tree"><strong>숙주</strong><p>신체 변이 근접 특화</p><div><img src="img/s_blade.png" alt="관절 칼날" title="관절 칼날"><img src="img/s_hook.png" alt="낚아채기" title="낚아채기"><img src="img/s_fist.png" alt="강철 주먹" title="강철 주먹"><img src="img/s_heart.png" alt="두 번째 심장" title="두 번째 심장"><img src="img/s_avatar.png" alt="진정한 모습" title="진정한 모습"></div></div>
+      <div class="tree"><strong>금서</strong><p>정신 붕괴 마법 특화</p><div><img src="img/s_rupture.png" alt="정신 파열" title="정신 파열"><img src="img/s_stars.png" alt="별의 속삭임" title="별의 속삭임"><img src="img/s_gravity.png" alt="중력 파동" title="중력 파동"><img src="img/s_madness.png" alt="전염되는 광기" title="전염되는 광기"><img src="img/s_opener.png" alt="문을 여는 자" title="문을 여는 자"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <a class="go" href="index.html">위키에서 기술과 장비 모두 보기</a>
+  <p>스톤샤드의 비공식 팬 모드입니다. 스톤샤드와 그 이름의 권리는 Ink Stains Games에 있습니다.</p>
+  <h2>음악</h2>
+  <dl class="music">
+    <dt>천상의 전투</dt>
+    <dd><b>The Fall Of Heroes</b>, Shane Ivers<br><a href="https://www.silvermansound.com/free-music/the-fall-of-heroes" target="_blank" rel="noopener">https://www.silvermansound.com/free-music/the-fall-of-heroes</a><br>고친 점: 11.3~113.3초를 잘라 이어지게 만들고 음량을 낮춤</dd>
+    <dt>심연의 전투</dt>
+    <dd><b>Cyber Action Scene Loop</b>, AlPrimosMusic<br><a href="https://alprimosmusic.itch.io/cyber-action-scene-loop" target="_blank" rel="noopener">https://alprimosmusic.itch.io/cyber-action-scene-loop</a><br>고친 점: 네 번 이어 붙이고 필터, 메아리, 낮은 지속음을 더하고 음량을 낮춤</dd>
+    <dt>라이선스</dt>
+    <dd>두 곡 모두 CC BY 4.0<br><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></dd>
+  </dl>
+  <p>두 곡을 만든 사람이 이 모드를 보증하거나 후원하는 것은 아닙니다.</p>
+  <p>그림의 출처는 <a href="index.html#credits">위키의 출처</a>에 적었습니다.</p>
+</footer>
+</main>
+</body>
+</html>
