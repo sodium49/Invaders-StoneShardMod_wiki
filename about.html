@@ -75,6 +75,15 @@ section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line
 .hosts ul{margin:6px 0 0;padding:0;list-style:none}
 .hosts li{padding:2px 0}
 
+/* 주민 */
+.folk{--k:3px;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:flex-end;gap:20px 8px;margin-top:20px}
+.hosts .folk figure{text-align:center;min-width:76px}
+.hosts .folk img{width:calc(var(--n)*var(--k));margin:0 auto;border:0}
+.folk figcaption{margin-top:8px;font-size:15px;color:var(--dim)}
+.folk b{display:block;color:var(--paper);font-weight:600;font-size:16px}
+.shot .wide{image-rendering:auto}
+@media(max-width:1150px){.folk{--k:2px}}
+
 /* 갈래 */
 .trees{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:22px}
 .trees h3{font-size:17px;color:var(--c);padding:10px 0;font-family:inherit;font-weight:600}
@@ -180,12 +189,25 @@ section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line
 </section>
 
 <section>
+  <h2>이계 마을</h2>
+  <p class="lead">이계에는 적만 있는 것이 아닙니다. 명성을 쌓으면 더 좋은 장비를 팔고 의뢰를 줍니다.</p>
+  <div class="hosts">
+    <figure style="--c:var(--ice)"><div class="shot"><img class="wide" src="intro/sq_h.png" alt="천사 분수를 둘러싼 천상 마을의 장터와 주민들"></div>
+      <h3>천상 마을</h3><ul><li>장터와 대장간, 여관, 예배당</li><li>엘로이즈가 모루를 빌려 씀</li></ul>
+      <div class="folk"><figure><img src="intro/n_h_merchant.png" alt="마르셀라, 상인" style="--n:68"><figcaption><b>마르셀라</b>상인</figcaption></figure><figure><img src="intro/n_h_smith.png" alt="이졸데, 대장장이" style="--n:34"><figcaption><b>이졸데</b>대장장이</figcaption></figure><figure><img src="intro/n_h_healer.png" alt="세라핀, 치유사" style="--n:22"><figcaption><b>세라핀</b>치유사</figcaption></figure><figure><img src="intro/n_h_care.png" alt="체칠리아, 마음 돌봄" style="--n:81"><figcaption><b>체칠리아</b>마음 돌봄</figcaption></figure><figure><img src="intro/n_h_star.png" alt="아스트리트, 별지기" style="--n:60"><figcaption><b>아스트리트</b>별지기</figcaption></figure><figure><img src="intro/n_h_archive.png" alt="오딜리아, 기록관" style="--n:22"><figcaption><b>오딜리아</b>기록관</figcaption></figure></div></figure>
+    <figure style="--c:var(--pur)"><div class="shot"><img class="wide" src="intro/sq_a.png" alt="멈춘 지하철과 노점 사이에 사는 심연 마을의 주민들"></div>
+      <h3>심연 마을</h3><ul><li>멈춘 지하철역의 노점과 정비소, 의무실</li><li>이리스가 작업대를 빌려 씀</li></ul>
+      <div class="folk"><figure><img src="intro/n_a_scrap.png" alt="델라, 고물상" style="--n:58"><figcaption><b>델라</b>고물상</figcaption></figure><figure><img src="intro/n_a_smith.png" alt="카야, 정비사" style="--n:30"><figcaption><b>카야</b>정비사</figcaption></figure><figure><img src="intro/n_a_healer.png" alt="린, 의사" style="--n:47"><figcaption><b>린</b>의사</figcaption></figure><figure><img src="intro/n_a_care.png" alt="수아, 마음 돌봄" style="--n:54"><figcaption><b>수아</b>마음 돌봄</figcaption></figure><figure><img src="intro/n_a_electric.png" alt="레이, 전기공" style="--n:66"><figcaption><b>레이</b>전기공</figcaption></figure><figure><img src="intro/n_a_busker.png" alt="록시, 거리 연주자" style="--n:26"><figcaption><b>록시</b>거리 연주자</figcaption></figure></div></figure>
+  </div>
+</section>
+
+<section>
   <h2>적대 세력</h2>
   <div class="hosts">
-    <figure style="--c:var(--ice)"><div class="shot"><img src="intro/out_h.png" alt="하늘에 뜬 섬 위, 지붕이 부서진 성당과 두 천사상"><span>야외 던전</span></div>
+    <figure style="--c:var(--ice)"><div class="shot"><img class="wide" src="intro/out_h.png" alt="하늘에 뜬 섬 위, 지붕이 부서진 성당과 두 천사상"><span>야외 던전</span></div>
       <div class="shot"><img src="intro/army_h.png" alt="던전의 제단 앞에 선 발키리와 천사, 기사, 사제, 성수"><span>내부 던전</span></div>
       <h3>천상의 군세</h3><ul><li>신성 마법</li><li>서로 치유하고 강화하는 방패 대열</li></ul></figure>
-    <figure style="--c:var(--pur)"><div class="shot"><img src="intro/out_a.png" alt="거대한 눈이 뜬 붉은 하늘 아래 무너진 교회"><span>야외 던전</span></div>
+    <figure style="--c:var(--pur)"><div class="shot"><img class="wide" src="intro/out_a.png" alt="거대한 눈이 뜬 붉은 하늘 아래 무너진 교회"><span>야외 던전</span></div>
       <div class="shot"><img src="intro/army_a.png" alt="던전의 배양관과 촉수 앞에 선 사도와 병사, 연구원, 심연견"><span>내부 던전</span></div>
       <h3>심연의 군세</h3><ul><li>혼란을 일으키는 심연 마법</li><li>저격, 전격, 촉수 포박</li></ul></figure>
   </div>
