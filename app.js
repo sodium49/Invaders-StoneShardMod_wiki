@@ -88,13 +88,14 @@ V.craft=()=>{const draw=()=>{const K=[...new Set(D.craft.filter(c=>c.who===C.who
   $$('.seg button').forEach(b=>b.onclick=()=>{const f=b.parentNode.dataset.f;C[f]=f==='t'?+b.dataset.v:b.dataset.v;if(f==='who')C.kind='';draw()});$('#kind').onchange=e=>{C.kind=e.target.value;draw()};$$('[data-g]').forEach(n=>{n.onmouseenter=e=>tip(e,`<b>${esc(GEAR[n.dataset.g].ko)}</b>${stats(GEAR[n.dataset.g].st)}`);n.onmouseleave=hide})};draw()};
 V.items=()=>{const O=['도구와 부착물','소재','약','음식','가방','유물과 보물','귀중품','잡동사니'],K=[...new Set(D.items.map(i=>i.cat))].sort((a,b)=>O.indexOf(a)-O.indexOf(b));main.innerHTML=`<h1>아이템</h1><p class="lead">이계에서 나오는 물건 ${D.items.length}가지. 효과가 적힌 것은 설명을 함께 적었습니다.</p>${K.map(k=>`<section class="sec"><h2>${k}</h2><div class="cards">${D.items.filter(i=>i.cat===k).map(i=>`<article class="card"><div class="hd">${pic(i.icon)}<div><h3>${esc(i.ko)}</h3><div class="sub">값 ${i.price??'없음'}</div></div></div>${i.fx?`<p class="desc" style="margin:0">${tags(i.fx)}</p>`:''}</article>`).join('')}</div></section>`).join('')}`};
 V.credits=()=>{main.innerHTML=CREDITS};
+V.report=()=>{main.innerHTML=REPORT};
 /* ---- 말풍선과 길 찾기 */
 const tipEl=$('#tip');
 function tip(e,h){if(matchMedia('(hover:none)').matches)return;tipEl.innerHTML=h;tipEl.hidden=false;const r=e.currentTarget.getBoundingClientRect(),w=tipEl.offsetWidth,ht=tipEl.offsetHeight;let x=r.right+10,y=r.top;if(x+w>innerWidth-8)x=r.left-w-10;if(x<8)x=8;if(y+ht>innerHeight-8)y=Math.max(8,innerHeight-ht-8);tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
 function hide(){tipEl.hidden=true}
 const save=()=>{try{localStorage.setItem('owi-build',JSON.stringify(B))}catch(e){}};
 function route(first){hide();const[p,q]=(location.hash.slice(1)||'guide').split('/');const v=V[p]?p:'guide';if(v==='skills'&&q){unpack(q);save()}
-  $$('#nav a').forEach(a=>{const on=a.hash==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title={guide:'가이드',skills:'기술과 빌드',gear:'장비',foes:'적',craft:'제작',items:'아이템',credits:'출처'}[v]+' - 이계의 침략자 위키';
+  $$('#nav a').forEach(a=>{const on=a.hash==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title={guide:'가이드',skills:'기술과 빌드',gear:'장비',foes:'적',craft:'제작',items:'아이템',report:'버그 제보',credits:'출처'}[v]+' - 이계의 침략자 위키';
   if(!(v==='guide'&&q&&$('.guide')))V[v]();if(v==='guide'&&q)$('#g-'+q)?.scrollIntoView();else if(first!==true)scrollTo(0,0)}
 try{const o=localStorage.getItem('owi-build');if(o)unpack(btoa(unescape(encodeURIComponent(o))))}catch(e){}
 addEventListener('hashchange',route);route(true);

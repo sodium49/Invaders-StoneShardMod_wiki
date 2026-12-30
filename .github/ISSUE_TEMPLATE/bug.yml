@@ -1,0 +1,45 @@
+name: 버그 제보
+description: 오류, 이상한 동작이나 그림, 설치 문제
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 모드 버전
+      description: 런처의 모드 목록에서 ModVersion으로 나옵니다.
+      placeholder: 0.19.18
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: 캐릭터
+      options:
+        - 엘로이즈
+        - 이리스
+        - 원작 캐릭터
+        - 상관없음 (설치 등)
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요?
+      description: 어디서, 무엇을 하다가, 어떻게 됐는지 적어 주세요. 다시 해도 똑같은지도 알려 주시면 좋습니다.
+      placeholder: 심연 마을에서 정제수를 마셨더니...
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 오류 메시지
+      description: 게임의 오류 창에서 Copy를 눌러 그대로 붙여 주세요. 설치하다 난 오류면 런처의 검은 창에 나온 빨간 글을 붙여 주세요.
+      render: text
+  - type: textarea
+    id: shot
+    attributes:
+      label: 화면
+      description: 스크린샷을 끌어다 놓으면 올라갑니다.
+  - type: input
+    id: mods
+    attributes:
+      label: 함께 쓴 다른 모드
+      placeholder: 없음

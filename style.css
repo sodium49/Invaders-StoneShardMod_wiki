@@ -27,6 +27,8 @@ input[type=search]{width:210px}
 .chk{display:inline-flex;gap:7px;align-items:center;cursor:pointer;min-height:36px}
 .chk input{accent-color:var(--gold);width:16px;height:16px}
 .btn{background:#2b2632;border:1px solid var(--line2);padding:6px 13px;cursor:pointer;min-height:36px}.btn:hover{background:#3a3340}
+a.btn{display:inline-block;color:var(--txt);text-decoration:none;padding:9px 18px}a.btn.main{background:var(--gold);border-color:var(--gold);color:#15131c;font-weight:700}a.btn.main:hover{filter:brightness(1.12)}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}
 .g{color:var(--grn)}.r{color:var(--red)}.w{color:#fff}.y{color:var(--yel)}.p{color:var(--pur)}.dim{color:var(--dim)}
 .num{font-variant-numeric:tabular-nums}
 /* 가이드 */

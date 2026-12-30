@@ -34,6 +34,20 @@ const GUIDE=[
  +L('이계의 파편은 빛 결정이나 동력핵이 됨','<b>주 갈래</b>에 따라 못 만드는 것이 있음. 주 갈래는 셋 이상 배운 갈래 가운데 가장 많이 배운 것(같으면 없음)','심판과 은총은 저주한 것, 배교는 축성한 것. 현장은 외골격, 숙주는 총기와 부착물, 금서는 총기를 못 만듦','만들기만 막힘. 구한 것을 입고 쓰는 것과 기술에는 영향이 없음','전체 목록은 <a href="#craft">제작</a>')],
 ];
 // 출처: 곡의 라이선스(CC BY 4.0)가 이름, 받은 곳, 라이선스, 고친 점을 밝히라고 한다. 바꾸면 0.14/음악/음악_출처.md도 함께 고칠 것
+const REPO='https://github.com/sodium49/Invaders-StoneShardMod_wiki/issues';
+const REPORT=`<h1>버그 제보</h1><p class="lead">GitHub 이슈로 받습니다. 오류, 이상한 그림, 밸런스, 건의, 질문 모두 괜찮습니다.</p>
+<div class="send"><a class="btn main" href="${REPO}/new?template=bug.yml" target="_blank" rel="noopener">버그 제보하기</a><a class="btn" href="${REPO}/new/choose" target="_blank" rel="noopener">건의나 질문 남기기</a><a class="btn" href="${REPO}?q=is%3Aissue" target="_blank" rel="noopener">올라온 글 보기</a></div>
+<p>GitHub 계정이 있어야 쓸 수 있습니다. 계정이 없으면 <a href="https://arca.live/b/stoneshard/193850133" target="_blank" rel="noopener">아카라이브 배포 글</a>에 댓글로 남겨 주세요.</p>
+<h2>이렇게 적어 주면 빨리 고칠 수 있음</h2>
+${T(['적을 것','어디서 보나'],
+ ['모드 버전','런처의 모드 목록에 ModVersion으로 나옴'],
+ ['누구로, 어디서, 무엇을 하다가','다시 해도 똑같은지까지 적으면 더 좋음'],
+ ['오류 메시지','게임의 오류 창에서 <b>Copy</b>를 눌러 그대로 붙이기. 설치하다 난 오류면 런처의 검은 창에 나온 빨간 글'],
+ ['화면','스크린샷을 끌어다 놓으면 올라감'],
+ ['함께 쓴 다른 모드','없으면 없다고'])}
+<h2>제보하기 전에</h2>
+${L('<b>설치할 때 <code>o_msl_timer … already exists</code></b>: 이미 모드를 저장한 data.win을 다시 연 것. 백업해 둔 원본이나 게임 폴더의 Backup에 있는 것을 열어 다시 하기','<b>저장하다가 런처가 멈추거나 꺼짐</b>: data.win을 연 뒤 30초 동안 아무것도 누르지 않고 기다렸다가 Enable을 켜고 저장하기. 저장은 7분쯤 걸림','<b>2단계 장비가 제작 목록에 안 보임</b>: 제작서 제2권을 읽어야 나옴. 자세한 것은 <a href="#guide/craft">제작</a>')}
+`;
 const CREDITS=`<h1>출처</h1><p class="lead">모드에 들어간 음악과 그림이 어디서 왔는지 적었습니다.</p>
 <section class="sec"><h2>음악</h2>${T(['쓰이는 곳','곡','만든 사람','라이선스','고친 점'],
 ['천상의 전투','<a href="https://www.silvermansound.com/free-music/the-fall-of-heroes" target="_blank" rel="noopener">The Fall Of Heroes</a>','Shane Ivers (<a href="https://www.silvermansound.com" target="_blank" rel="noopener">silvermansound.com</a>)','<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>','11.3~113.3초 구간을 잘라 102초 고리로 이음. 음량을 낮춤'],
