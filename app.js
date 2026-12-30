@@ -89,13 +89,20 @@ V.craft=()=>{const draw=()=>{const K=[...new Set(D.craft.filter(c=>c.who===C.who
 V.items=()=>{const O=['도구와 부착물','소재','약','음식','가방','유물과 보물','귀중품','잡동사니'],K=[...new Set(D.items.map(i=>i.cat))].sort((a,b)=>O.indexOf(a)-O.indexOf(b));main.innerHTML=`<h1>아이템</h1><p class="lead">이계에서 나오는 물건 ${D.items.length}가지. 효과가 적힌 것은 설명을 함께 적었습니다.</p>${K.map(k=>`<section class="sec"><h2>${k}</h2><div class="cards">${D.items.filter(i=>i.cat===k).map(i=>`<article class="card"><div class="hd">${pic(i.icon)}<div><h3>${esc(i.ko)}</h3><div class="sub">값 ${i.price??'없음'}</div></div></div>${i.fx?`<p class="desc" style="margin:0">${tags(i.fx)}</p>`:''}</article>`).join('')}</div></section>`).join('')}`};
 V.credits=()=>{main.innerHTML=CREDITS};
 V.report=()=>{main.innerHTML=REPORT};
+V.town=()=>{let k=location.hash.split('/')[1]==='a'?'a':'h';const draw=()=>{main.innerHTML=`<h1>마을 가이드</h1><p class="lead">이계 마을은 세계마다 하나씩 있습니다. 누가 어디서 무엇을 해 주는지 모았습니다.</p>
+  <h2>처음 왔다면 이 순서로</h2><ol>${TOWNGO.map(t=>`<li><b>${t[0]}</b>: ${t[1]}</li>`).join('')}</ol>
+  <div class="bar"><div class="seg">${Object.keys(TOWNS).map(t=>`<button class="${t===k?'on':''}" data-t="${t}">${TOWNS[t][0]}</button>`).join('')}</div></div>
+  <div class="maps"><a href="img/ui_map_${k}.jpg" target="_blank"><img src="img/ui_map_${k}.jpg" alt="${TOWNS[k][1]}"></a></div><p class="lead">낮에 있는 자리입니다. 들어오는 문은 위쪽 가운데이고, 지도를 누르면 크게 볼 수 있습니다.</p>
+  <div class="people ${k}">${FOLK[k].map(p=>`<article class="man"><img class="face" src="img/ui_p_${k}_${p[0]}.jpg" alt="${p[1]}의 초상화" loading="lazy"><div class="say"><h3>${p[1]}</h3><span class="job">${p[2]}</span><p>${p[3]}</p></div><div class="floor"><img src="img/ui_n_${k}_${p[0]}.png" alt="" style="--n:${p[6]}" loading="lazy"><dl>${p[4]?`<dt>값</dt><dd>${p[4]}</dd>`:''}<dt>자리</dt><dd>${p[5]}</dd></dl></div></article>`).join('')}</div>
+  <h2>언제 가나</h2>${L('밤(23시~6시)에는 문지기와 여관 주인 말고는 집에서 잠. 말을 걸면 깨어나 이야기할 수 있음','저녁(19시부터)에는 건물 안으로 들어가는 사람이 많음','파는 장비의 단계는 명성과 레벨에 따라 오름. 자세한 것은 <a href="#guide/town">이계 마을과 명성</a>')}`;
+  $$('.seg button').forEach(b=>b.onclick=()=>{k=b.dataset.t;history.replaceState(null,'','#town/'+k);const y=scrollY;draw();scrollTo(0,y)})};draw()};
 /* ---- 말풍선과 길 찾기 */
 const tipEl=$('#tip');
 function tip(e,h){if(matchMedia('(hover:none)').matches)return;tipEl.innerHTML=h;tipEl.hidden=false;const r=e.currentTarget.getBoundingClientRect(),w=tipEl.offsetWidth,ht=tipEl.offsetHeight;let x=r.right+10,y=r.top;if(x+w>innerWidth-8)x=r.left-w-10;if(x<8)x=8;if(y+ht>innerHeight-8)y=Math.max(8,innerHeight-ht-8);tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
 function hide(){tipEl.hidden=true}
 const save=()=>{try{localStorage.setItem('owi-build',JSON.stringify(B))}catch(e){}};
-function route(first){hide();const[p,q]=(location.hash.slice(1)||'guide').split('/');const v=V[p]?p:'guide';if(v==='skills'&&q){unpack(q);save()}
-  $$('#nav a').forEach(a=>{const on=a.hash==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title={guide:'가이드',skills:'기술과 빌드',gear:'장비',foes:'적',craft:'제작',items:'아이템',report:'버그 제보',credits:'출처'}[v]+' - 이계의 침략자 위키';
+function route(first){hide();const[p,q]=(location.hash.slice(1)||'guide').replace('guide/folk','town').split('/');const v=V[p]?p:'guide';if(v==='skills'&&q){unpack(q);save()}
+  $$('#nav a').forEach(a=>{const on=a.hash==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});document.title={guide:'가이드',town:'마을 가이드',skills:'기술과 빌드',gear:'장비',foes:'적',craft:'제작',items:'아이템',report:'버그 제보',credits:'출처'}[v]+' - 이계의 침략자 위키';
   if(!(v==='guide'&&q&&$('.guide')))V[v]();if(v==='guide'&&q)$('#g-'+q)?.scrollIntoView();else if(first!==true)scrollTo(0,0)}
 try{const o=localStorage.getItem('owi-build');if(o)unpack(btoa(unescape(encodeURIComponent(o))))}catch(e){}
 addEventListener('hashchange',route);route(true);
