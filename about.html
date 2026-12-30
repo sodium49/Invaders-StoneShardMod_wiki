@@ -68,7 +68,9 @@ section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line
 /* 군세 */
 .hosts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
 .hosts figure{margin:0}
-.hosts img{width:100%;height:auto;border:1px solid var(--c)}
+.hosts img{display:block;width:100%;height:auto;border:1px solid var(--c)}
+.shot{position:relative;margin-bottom:12px}
+.shot span{position:absolute;left:1px;bottom:1px;padding:3px 12px;background:rgba(12,11,17,.82);color:var(--c);font-size:15px}
 .hosts h3{font-size:22px;margin:16px 0 4px;color:var(--c)}
 .hosts ul{margin:6px 0 0;padding:0;list-style:none}
 .hosts li{padding:2px 0}
@@ -107,6 +109,9 @@ section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line
  section{padding-top:48px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px!important}
+.get>a{padding:11px 24px;background:var(--gold);color:#15131c;font-weight:700;text-decoration:none}.get>a:hover{filter:brightness(1.12)}
+.get span{color:var(--dim);font-size:16px}
 </style>
 </head>
 <body>
@@ -119,6 +124,7 @@ section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line
     <h1>이계의 침략자</h1>
     <p>스톤샤드의 들판에 다른 세계로 통하는 게이트가 열립니다. 한쪽에서는 신들의 군세가, 다른 쪽에서는 별 너머의 심연이 넘어옵니다. 내버려 두면 땅이 저쪽 세계로 변합니다.</p>
     <ul class="facts"><li>새 주인공 <b>2</b>명</li><li>기술 갈래 <b>6</b>개</li><li>적 <b>58</b>종</li><li>장비 <b>257</b>점</li><li>이계 마을 <b>2</b>곳</li></ul>
+    <p class="get"><a href="https://github.com/sodium49/Invaders-StoneShardMod_wiki/releases/latest/download/OtherworldInvaders.sml">모드 받기</a><span>0.19.18, 스톤샤드 modbranch와 런처 <a href="https://www.nexusmods.com/stoneshard/mods/103" target="_blank" rel="noopener">MSL - Enhanced</a>가 필요합니다</span></p>
   </div>
 </header>
 
@@ -174,9 +180,11 @@ section>h2{font-size:30px;padding-bottom:12px;border-bottom:1px solid var(--line
 <section>
   <h2>적대 세력</h2>
   <div class="hosts">
-    <figure style="--c:var(--ice)"><img src="intro/army_h.png" alt="던전의 제단 앞에 선 발키리와 천사, 기사, 사제, 성수">
+    <figure style="--c:var(--ice)"><div class="shot"><img src="intro/out_h.png" alt="하늘에 뜬 섬 위, 지붕이 부서진 성당과 두 천사상"><span>야외 던전</span></div>
+      <div class="shot"><img src="intro/army_h.png" alt="던전의 제단 앞에 선 발키리와 천사, 기사, 사제, 성수"><span>내부 던전</span></div>
       <h3>천상의 군세</h3><ul><li>신성 마법</li><li>서로 치유하고 강화하는 방패 대열</li></ul></figure>
-    <figure style="--c:var(--pur)"><img src="intro/army_a.png" alt="던전의 배양관과 촉수 앞에 선 사도와 병사, 연구원, 심연견">
+    <figure style="--c:var(--pur)"><div class="shot"><img src="intro/out_a.png" alt="거대한 눈이 뜬 붉은 하늘 아래 무너진 교회"><span>야외 던전</span></div>
+      <div class="shot"><img src="intro/army_a.png" alt="던전의 배양관과 촉수 앞에 선 사도와 병사, 연구원, 심연견"><span>내부 던전</span></div>
       <h3>심연의 군세</h3><ul><li>혼란을 일으키는 심연 마법</li><li>저격, 전격, 촉수 포박</li></ul></figure>
   </div>
 </section>

@@ -1,4 +1,4 @@
-// 가이드: 이 모드에만 있는 것만 적는다. 이야기 내용은 적지 않는다. 수치는 0.19.17 기준
+// 가이드: 이 모드에만 있는 것만 적는다. 이야기 내용은 적지 않는다. 수치는 0.19.18 기준
 const T=(h,...r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, L=(...a)=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const GUIDE=[
 ['start','처음이라면',L(
