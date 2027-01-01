@@ -70,7 +70,7 @@ const TOWNGO=[['문지기','열린 게이트와 남은 날을 물음'],['치유�
 const REPO='https://github.com/sodium49/Invaders-StoneShardMod_wiki/issues';
 const REPORT=`<h1>버그 제보</h1><p class="lead">GitHub 이슈로 받습니다. 오류, 이상한 그림, 밸런스, 건의, 질문 모두 괜찮습니다.</p>
 <div class="send"><a class="btn main" href="${REPO}/new?template=bug.yml" target="_blank" rel="noopener">버그 제보하기</a><a class="btn" href="${REPO}/new/choose" target="_blank" rel="noopener">건의나 질문 남기기</a><a class="btn" href="${REPO}?q=is%3Aissue" target="_blank" rel="noopener">올라온 글 보기</a></div>
-<p>GitHub 계정이 있어야 쓸 수 있습니다. 계정이 없으면 <a href="https://arca.live/b/stoneshard/193850133" target="_blank" rel="noopener">아카라이브 배포 글</a>에 댓글로 남겨 주세요.</p>
+<p>GitHub 계정이 있어야 쓸 수 있습니다</p>
 <h2>이렇게 적어 주면 빨리 고칠 수 있음</h2>
 ${T(['적을 것','어디서 보나'],
  ['모드 버전','런처의 모드 목록에 ModVersion으로 나옴'],
