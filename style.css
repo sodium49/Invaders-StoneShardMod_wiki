@@ -98,3 +98,7 @@ th{background:var(--pan2);color:#efe7d5;font-weight:600;white-space:nowrap}
 .floor{grid-column:1/-1;display:flex;align-items:flex-end;gap:14px;min-height:140px;padding:8px 14px 10px;background:rgba(0,0,0,.24);border-top:1px solid var(--line)}
 .floor img{width:calc(var(--n)*2px);height:auto;image-rendering:pixelated;flex:none}.floor dl{margin:0 0 0 auto;width:145px;font-size:13.5px;line-height:1.5}.floor dt{color:var(--c);font-size:12.5px}.floor dd{margin:0 0 5px}
 @media(max-width:400px){.people{grid-template-columns:1fr}}
+/* 설치 방법과 패치 내역 */
+.steps section{margin:0 0 40px;padding-top:18px;border-top:1px solid var(--line)}.steps p{margin:4px 0;max-width:78ch;overflow-wrap:anywhere}.steps section>p:first-child{font-weight:700;color:#efe7d5;font-size:17px}
+.shot{display:block;width:fit-content;max-width:100%;margin:12px 0}.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line2)}
+.sec h2 small{color:var(--dim);font-size:14px;font-weight:400;margin-left:8px}
